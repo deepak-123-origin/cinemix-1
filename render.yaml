@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: cinemix
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci --prefix cinemix-secure/server --omit=dev
+    startCommand: npm --prefix cinemix-secure/server start
+    healthCheckPath: /
+    disk:
+      name: cinemix-data
+      mountPath: /opt/render/project/src/cinemix-secure/server/data
+      sizeGB: 10
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ADMIN_USER
+        sync: false
+      - key: ADMIN_PASS
+        sync: false
